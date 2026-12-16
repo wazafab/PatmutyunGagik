@@ -29,6 +29,7 @@ class TestSiteHygiene(unittest.TestCase):
         patterns = [
             re.compile(r'''(?:src|href)\s*=\s*["']/(?!/)'''),
             re.compile(r'''url\(\s*["']?/(?!/)'''),
+            re.compile(r'''["']/(?:assets|css|js)/'''),
         ]
         files = [
             ROOT / "index.html",
@@ -51,6 +52,15 @@ class TestSiteHygiene(unittest.TestCase):
     def test_viewer_shell_locks_grid_column_width_for_mobile(self):
         css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
         self.assertIn("grid-template-columns: minmax(0, 1fr);", css)
+
+    def test_letter_cat_is_not_reordered_above_letter_adjacent_to_solemn_band(self):
+        css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+        self.assertIsNone(
+            re.search(r"\.letter-cat\s*\{[^}]*order\s*:\s*-1", css),
+            ".letter-cat must not reorder above the closing letter right beneath #solemn-band on mobile",
+        )
+        svg = (ROOT / "assets" / "cats" / "thank-you-flowers-cat.svg").read_text(encoding="utf-8").lower()
+        self.assertNotIn("forget-me-not", svg)
 
 
 if __name__ == "__main__":

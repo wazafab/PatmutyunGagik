@@ -1328,10 +1328,6 @@ button {
     grid-template-columns: 1fr;
     padding: 30px 24px;
   }
-
-  .letter-cat {
-    order: -1;
-  }
 }
 
 @media (max-width: 680px) {

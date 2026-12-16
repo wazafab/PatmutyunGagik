@@ -90,14 +90,15 @@
       <circle cx="0" cy="0" r="9" fill="#FFF7E6"/>
     </g>
 
-    <!-- Lapis-Blue Forget-Me-Not Right Flower -->
+    <!-- Warm Ivory Chamomile Daisy Right Flower -->
     <g transform="translate(44, -22) scale(0.84)">
-      <circle cx="0" cy="-15" r="13" fill="#3B6AA8"/>
-      <circle cx="14" cy="-4" r="13" fill="#3B6AA8"/>
-      <circle cx="9" cy="12" r="13" fill="#3B6AA8"/>
-      <circle cx="-9" cy="12" r="13" fill="#3B6AA8"/>
-      <circle cx="-14" cy="-4" r="13" fill="#3B6AA8"/>
-      <circle cx="0" cy="0" r="9" fill="#F4CE80"/>
+      <ellipse cx="0" cy="-16" rx="7" ry="12" fill="#FFFDF8" stroke="#E0D2B8" stroke-width="1.5"/>
+      <ellipse cx="14" cy="-8" rx="7" ry="12" fill="#FFFDF8" stroke="#E0D2B8" stroke-width="1.5" transform="rotate(60 14 -8)"/>
+      <ellipse cx="14" cy="8" rx="7" ry="12" fill="#FFFDF8" stroke="#E0D2B8" stroke-width="1.5" transform="rotate(120 14 8)"/>
+      <ellipse cx="0" cy="16" rx="7" ry="12" fill="#FFFDF8" stroke="#E0D2B8" stroke-width="1.5"/>
+      <ellipse cx="-14" cy="8" rx="7" ry="12" fill="#FFFDF8" stroke="#E0D2B8" stroke-width="1.5" transform="rotate(60 -14 8)"/>
+      <ellipse cx="-14" cy="-8" rx="7" ry="12" fill="#FFFDF8" stroke="#E0D2B8" stroke-width="1.5" transform="rotate(120 -14 -8)"/>
+      <circle cx="0" cy="0" r="10" fill="#E8B44C"/>
     </g>
 
     <!-- Kraft Paper Cone -->

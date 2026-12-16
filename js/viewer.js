@@ -56,6 +56,7 @@ export function createViewerController(modalEl, presentations) {
   let lastTriggerEl = null;
   let swipeHintDismissed = false;
   let lastTapTime = 0;
+  let openRafId = 0;
 
   let touchStartX = 0;
   let touchStartY = 0;
@@ -64,6 +65,21 @@ export function createViewerController(modalEl, presentations) {
   let isTrackingTouch = false;
 
   const preloadCache = new Set();
+
+  function resetTouchState() {
+    isTrackingTouch = false;
+    touchDeltaX = 0;
+    touchDeltaY = 0;
+    imgEl.style.transform = '';
+  }
+
+  function setBackgroundInert(inert) {
+    if (!document || typeof document.querySelectorAll !== 'function') return;
+    const regions = document.querySelectorAll('body > header, body > main, body > footer');
+    regions.forEach((el) => {
+      el.inert = Boolean(inert);
+    });
+  }
 
   function preloadSlide(deck, idx) {
     if (!deck || idx < 0 || idx >= deck.slides.length) return;
@@ -172,7 +188,15 @@ export function createViewerController(modalEl, presentations) {
     const deck = byId.get(deckId);
     if (!deck) return;
 
-    lastTriggerEl = triggerEl || document.activeElement;
+    if (!activeDeck || triggerEl) {
+      lastTriggerEl = triggerEl || document.activeElement;
+    }
+    if (openRafId) {
+      cancelAnimationFrame(openRafId);
+      openRafId = 0;
+    }
+    resetTouchState();
+    lastTapTime = 0;
     activeDeck = deck;
     currentIndex = clampSlideIndex(startIndex, deck.slides.length);
     setZoom(false);
@@ -194,7 +218,10 @@ export function createViewerController(modalEl, presentations) {
     renderSlide();
 
     modalEl.hidden = false;
-    requestAnimationFrame(() => {
+    setBackgroundInert(true);
+    openRafId = requestAnimationFrame(() => {
+      openRafId = 0;
+      if (!activeDeck) return;
       modalEl.classList.add('is-open');
     });
     document.body.classList.add('modal-open');
@@ -203,10 +230,18 @@ export function createViewerController(modalEl, presentations) {
 
   function close() {
     if (!activeDeck) return;
+    if (openRafId) {
+      cancelAnimationFrame(openRafId);
+      openRafId = 0;
+    }
     activeDeck = null;
+    resetTouchState();
+    lastTapTime = 0;
     setZoom(false);
+    imgEl.removeAttribute('src');
     modalEl.classList.remove('is-open');
     modalEl.hidden = true;
+    setBackgroundInert(false);
     document.body.classList.remove('modal-open');
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
       lastTriggerEl.focus();
@@ -225,11 +260,19 @@ export function createViewerController(modalEl, presentations) {
     if (e.target === modalEl) close();
   });
 
-  // Touch swipe & double-tap zoom on stage
+  // Touch swipe & double-tap zoom on stage (ignoring touches on buttons/links)
   stageEl.addEventListener(
     'touchstart',
     (e) => {
-      if (!activeDeck || e.touches.length !== 1) return;
+      if (!activeDeck) return;
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('button, a')) {
+        resetTouchState();
+        return;
+      }
+      if (!e.touches || e.touches.length !== 1) {
+        resetTouchState();
+        return;
+      }
       const touch = e.touches[0];
       touchStartX = touch.clientX;
       touchStartY = touch.clientY;
@@ -243,7 +286,11 @@ export function createViewerController(modalEl, presentations) {
   stageEl.addEventListener(
     'touchmove',
     (e) => {
-      if (!isTrackingTouch || !activeDeck || e.touches.length !== 1) return;
+      if (!isTrackingTouch || !activeDeck) return;
+      if (!e.touches || e.touches.length !== 1) {
+        resetTouchState();
+        return;
+      }
       const touch = e.touches[0];
       touchDeltaX = touch.clientX - touchStartX;
       touchDeltaY = touch.clientY - touchStartY;
@@ -251,17 +298,24 @@ export function createViewerController(modalEl, presentations) {
       if (!isZoomed && Math.abs(touchDeltaX) > Math.abs(touchDeltaY) * 1.25 && Math.abs(touchDeltaX) > 12) {
         const damped = Math.max(-90, Math.min(90, touchDeltaX * 0.42));
         imgEl.style.transform = `translateX(${damped}px)`;
+      } else {
+        imgEl.style.transform = '';
       }
     },
     { passive: true }
   );
 
+  stageEl.addEventListener('touchcancel', () => {
+    resetTouchState();
+  });
+
   stageEl.addEventListener('touchend', () => {
     if (!isTrackingTouch || !activeDeck) return;
-    isTrackingTouch = false;
-    imgEl.style.transform = '';
+    const dx = touchDeltaX;
+    const dy = touchDeltaY;
+    resetTouchState();
 
-    const dir = decideSwipeDirection(touchDeltaX, touchDeltaY, isZoomed);
+    const dir = decideSwipeDirection(dx, dy, isZoomed);
     if (dir !== 0) {
       swipeHintDismissed = true;
       if (swipeHintEl) swipeHintEl.hidden = true;
@@ -271,7 +325,7 @@ export function createViewerController(modalEl, presentations) {
     }
 
     // Double-tap on slide toggles zoom cleanly
-    if (Math.abs(touchDeltaX) < 12 && Math.abs(touchDeltaY) < 12) {
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
       const now = Date.now();
       if (now - lastTapTime < 280) {
         toggleZoom();
@@ -285,6 +339,7 @@ export function createViewerController(modalEl, presentations) {
   // Single document keyboard listener (never duplicated)
   document.addEventListener('keydown', (e) => {
     if (!activeDeck) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape') {
       e.preventDefault();
       close();
