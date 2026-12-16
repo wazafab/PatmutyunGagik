@@ -48,6 +48,10 @@ class TestSiteHygiene(unittest.TestCase):
         css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion", css)
 
+    def test_viewer_shell_locks_grid_column_width_for_mobile(self):
+        css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("grid-template-columns: minmax(0, 1fr);", css)
+
 
 if __name__ == "__main__":
     unittest.main()

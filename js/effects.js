@@ -229,7 +229,7 @@ export function initScrollReveal() {
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.04, rootMargin: '0px 0px 120px 0px' }
   );
 
   nodes.forEach((el) => io.observe(el));
