@@ -2,8 +2,11 @@ import { createViewerController, filterPresentations } from './viewer.js';
 import {
   burstConfetti,
   burstPawHearts,
+  burstSlideSparkle,
   initHeroParticles,
+  initPeekerCats,
   initScrollReveal,
+  initTapSparkles,
 } from './effects.js';
 
 const PET_STORAGE_KEY = 'patmutyun_gagik_cat_pets_v1';
@@ -33,8 +36,10 @@ function renderCatSection(memes, fortunes) {
     grid.innerHTML = '';
     const frag = document.createDocumentFragment();
     for (const meme of memes) {
-      const card = document.createElement('figure');
+      const card = document.createElement('button');
+      card.type = 'button';
       card.className = 'cat-card';
+      card.setAttribute('aria-expanded', 'false');
       card.setAttribute('data-reveal', '');
 
       const wrap = document.createElement('div');
@@ -52,13 +57,32 @@ function renderCatSection(memes, fortunes) {
       tag.className = 'cat-tag';
       tag.textContent = meme.tag;
 
-      wrap.append(img, tag);
+      const secretBadge = document.createElement('span');
+      secretBadge.className = 'cat-secret-pill';
+      secretBadge.setAttribute('aria-hidden', 'true');
+      secretBadge.textContent = '✨';
 
-      const caption = document.createElement('figcaption');
+      wrap.append(img, tag, secretBadge);
+
+      const caption = document.createElement('p');
       caption.className = 'cat-caption';
       caption.textContent = meme.caption;
 
-      card.append(wrap, caption);
+      const secretNote = document.createElement('p');
+      secretNote.className = 'cat-secret-note';
+      secretNote.textContent = meme.backText || '54-2-ի կատվիկը ժպտում է Ձեզ։';
+      secretNote.hidden = true;
+
+      card.append(wrap, caption, secretNote);
+      card.addEventListener('click', () => {
+        const revealed = !card.classList.contains('is-revealed-secret');
+        card.classList.toggle('is-revealed-secret', revealed);
+        card.setAttribute('aria-expanded', String(revealed));
+        secretNote.hidden = !revealed;
+        secretBadge.textContent = revealed ? '🐾' : '✨';
+        if (revealed) burstPawHearts(card);
+      });
+
       frag.appendChild(card);
     }
     grid.appendChild(frag);
@@ -72,7 +96,7 @@ function renderCatSection(memes, fortunes) {
   }
 
   let fortuneIndex = 0;
-  const safeFortunes = Array.isArray(fortunes) && fortunes.length ? fortunes : ['Կատվիկը ժպտում է Ձեզ։'];
+  const safeFortunes = Array.isArray(fortunes) && fortunes.length ? fortunes : ['54-2-ի կատվիկը ժպտում է Ձեզ։'];
 
   if (quoteEl) quoteEl.textContent = safeFortunes[0];
   if (counterEl) counterEl.textContent = `Շոյվել է՝ ${pets} անգամ`;
@@ -178,7 +202,10 @@ function buildSolemnCard(deck, openDeck) {
 
   const header = document.createElement('div');
   header.className = 'solemn-header';
-  header.innerHTML = `${createForgetMeNotSvg()}<span>Հիշողության էջ · ${deck.period}</span>`;
+  header.innerHTML = createForgetMeNotSvg();
+  const headerText = document.createElement('span');
+  headerText.textContent = `Հիշողության էջ · ${deck.period}`;
+  header.appendChild(headerText);
 
   const title = document.createElement('h3');
   title.className = 'solemn-title';
@@ -265,10 +292,15 @@ function init() {
   const presentations = Array.isArray(window.PRESENTATIONS) ? window.PRESENTATIONS : [];
   const memes = Array.isArray(window.CAT_MEMES) ? window.CAT_MEMES : [];
   const fortunes = Array.isArray(window.CAT_FORTUNES) ? window.CAT_FORTUNES : [];
+  const quips = window.PEEKER_QUIPS || null;
   const letter = window.TEACHER_LETTER || null;
 
   const modalEl = document.getElementById('slide-viewer-modal');
-  const viewer = modalEl ? createViewerController(modalEl, presentations) : null;
+  const viewer = modalEl
+    ? createViewerController(modalEl, presentations, {
+        onSlideFlip: (stageEl, dir) => burstSlideSparkle(stageEl, dir),
+      })
+    : null;
   const openDeck = (id, triggerEl) => {
     if (viewer) viewer.open(id, 0, triggerEl);
   };
@@ -291,23 +323,36 @@ function init() {
     });
   });
 
-  // Closing celebration button
+  // Side-peeking cats (automatically hidden while #solemn-band is visible)
+  const peekerLayer = document.getElementById('peeker-layer');
+  const solemnBand = document.getElementById('solemn-band');
+  const peekers = initPeekerCats(peekerLayer, solemnBand, quips);
+
+  // Closing 10/10 interactive teacher wax stamp + confetti celebration
   const celebrateBtn = document.getElementById('celebrate-btn');
   const celebrateToast = document.getElementById('celebrate-toast');
+  const teacherStamp = document.getElementById('teacher-stamp');
   if (celebrateBtn) {
     celebrateBtn.addEventListener('click', () => {
       burstConfetti(celebrateBtn);
+      if (teacherStamp) {
+        teacherStamp.classList.remove('is-stamped');
+        void teacherStamp.offsetWidth;
+        teacherStamp.classList.add('is-stamped');
+      }
       if (celebrateToast) {
         celebrateToast.hidden = false;
         celebrateToast.textContent =
-          'Շնորհավորում ենք ուսումնական տարվա ավարտը։ Բարի, պայծառ և հանգիստ ամառ Ձեզ, սիրելի ընկեր Մանուկյան։';
+          '10 / 10 կնիքը դրված է։ Շնորհակալ ենք ամբողջ 54-2-ի անունից, սիրելի ընկեր Մանուկյան։';
       }
+      peekers.cheerPeekers();
     });
   }
 
-  // Ambient manuscript dust particles & scroll reveals
+  // Ambient hero particles, subtle tap sparkles, & scroll reveals
   const heroCanvas = document.getElementById('hero-particles');
   if (heroCanvas) initHeroParticles(heroCanvas);
+  initTapSparkles();
   initScrollReveal();
 }
 

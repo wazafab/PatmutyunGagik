@@ -1,10 +1,11 @@
 /**
- * Subtle Armenian-manuscript visual effects:
+ * Playful Armenian-manuscript visual effects:
  * - Floating golden dust motes in the hero canvas
- * - Celebratory confetti burst on end-of-year button
- * - Floating paw & heart burst when petting the cat
- * - Progressive scroll reveal
- * All non-essential motion honors prefers-reduced-motion.
+ * - Directional golden sparkle burst on non-solemn slide flips
+ * - Interactive left/right edge-peeking SVG cats (auto-hiding near #solemn-band)
+ * - Subtle tap sparkle micro-effect outside solemn regions
+ * - Celebratory fireworks confetti burst & floating paw-hearts
+ * All motion honors prefers-reduced-motion.
  */
 
 function prefersReducedMotion() {
@@ -26,13 +27,13 @@ export function initHeroParticles(canvasEl) {
   let running = true;
 
   const palette = [
-    'rgba(198, 146, 58, 0.45)',
+    'rgba(198, 146, 58, 0.50)',
     'rgba(158, 42, 59, 0.28)',
     'rgba(27, 58, 107, 0.24)',
-    'rgba(217, 164, 65, 0.50)',
+    'rgba(244, 206, 128, 0.58)',
   ];
 
-  const count = window.innerWidth < 640 ? 22 : 38;
+  const count = window.innerWidth < 640 ? 24 : 42;
   const particles = [];
 
   function resize() {
@@ -51,9 +52,9 @@ export function initHeroParticles(canvasEl) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: 1.5 + Math.random() * 3.1,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: -0.15 - Math.random() * 0.35,
+        r: 1.5 + Math.random() * 3.4,
+        vx: (Math.random() - 0.5) * 0.26,
+        vy: -0.18 - Math.random() * 0.38,
         phase: Math.random() * Math.PI * 2,
         color: palette[i % palette.length],
       });
@@ -64,8 +65,8 @@ export function initHeroParticles(canvasEl) {
     if (!running) return;
     ctx.clearRect(0, 0, width, height);
     for (const p of particles) {
-      p.phase += 0.015;
-      p.x += p.vx + Math.sin(p.phase) * 0.18;
+      p.phase += 0.018;
+      p.x += p.vx + Math.sin(p.phase) * 0.22;
       p.y += p.vy;
 
       if (p.y < -12) {
@@ -87,7 +88,7 @@ export function initHeroParticles(canvasEl) {
     if (document.hidden) {
       running = false;
       cancelAnimationFrame(rafId);
-    } else {
+    } else if (!running) {
       running = true;
       rafId = requestAnimationFrame(frame);
     }
@@ -106,6 +107,28 @@ export function initHeroParticles(canvasEl) {
     window.removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', handleVisibility);
   };
+}
+
+export function burstSlideSparkle(stageEl, direction = 1) {
+  if (!stageEl || prefersReducedMotion()) return;
+  const symbols = ['✦', '✧', '·'];
+  for (let i = 0; i < 8; i++) {
+    const mote = document.createElement('span');
+    mote.className = 'slide-sparkle';
+    mote.setAttribute('aria-hidden', 'true');
+    mote.textContent = symbols[i % symbols.length];
+    const startX = direction > 0 ? 74 + Math.random() * 18 : 8 + Math.random() * 18;
+    const startY = 20 + Math.random() * 60;
+    const driftX = (direction > 0 ? -1 : 1) * (28 + Math.random() * 54);
+    const driftY = (Math.random() - 0.5) * 44;
+    mote.style.left = `${startX}%`;
+    mote.style.top = `${startY}%`;
+    mote.style.setProperty('--sx', `${driftX}px`);
+    mote.style.setProperty('--sy', `${driftY}px`);
+    mote.style.animationDelay = `${i * 28}ms`;
+    stageEl.appendChild(mote);
+    window.setTimeout(() => mote.remove(), 750);
+  }
 }
 
 export function burstConfetti(originEl) {
@@ -130,27 +153,28 @@ export function burstConfetti(originEl) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   let originX = w / 2;
-  let originY = h * 0.6;
+  let originY = h * 0.58;
   if (originEl) {
     const rect = originEl.getBoundingClientRect();
     originX = rect.left + rect.width / 2;
     originY = rect.top + rect.height / 2;
   }
 
-  const colors = ['#9E2A3B', '#C6923A', '#1B3A6B', '#F2B880', '#E85D75', '#FFFFFF'];
+  const colors = ['#9E2A3B', '#D9A441', '#1B3A6B', '#F4CE80', '#E85D75', '#FFFFFF'];
   const pieces = [];
-  for (let i = 0; i < 84; i++) {
-    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
-    const speed = 4.5 + Math.random() * 8.5;
+  for (let i = 0; i < 110; i++) {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+    const speed = 5 + Math.random() * 9.5;
     pieces.push({
-      x: originX,
+      x: originX + (Math.random() - 0.5) * 32,
       y: originY,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 2.2,
-      size: 5 + Math.random() * 6,
+      vy: Math.sin(angle) * speed - 2.6,
+      size: 5 + Math.random() * 6.5,
       rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.25,
+      vrot: (Math.random() - 0.5) * 0.28,
       color: colors[i % colors.length],
+      round: i % 4 === 0,
       life: 1,
     });
   }
@@ -162,13 +186,13 @@ export function burstConfetti(originEl) {
 
     let alive = 0;
     for (const p of pieces) {
-      p.vy += 0.22;
+      p.vy += 0.21;
       p.vx *= 0.99;
       p.x += p.vx;
       p.y += p.vy;
       p.rot += p.vrot;
-      if (elapsed > 1400) {
-        p.life = Math.max(0, 1 - (elapsed - 1400) / 900);
+      if (elapsed > 1500) {
+        p.life = Math.max(0, 1 - (elapsed - 1500) / 950);
       }
       if (p.life > 0 && p.y < h + 40) {
         alive++;
@@ -177,12 +201,18 @@ export function burstConfetti(originEl) {
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+        if (p.round) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+        }
         ctx.restore();
       }
     }
 
-    if (alive > 0 && elapsed < 2500) {
+    if (alive > 0 && elapsed < 2600) {
       requestAnimationFrame(tick);
     } else {
       canvas.remove();
@@ -207,8 +237,89 @@ export function burstPawHearts(originEl) {
     span.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 44}px`);
     span.style.animationDelay = `${i * 55}ms`;
     document.body.appendChild(span);
-    window.setTimeout(() => span.remove(), 1150);
+    window.setTimeout(() => span.remove(), 1350);
   }
+}
+
+export function initPeekerCats(layerEl, solemnEl, quips) {
+  if (!layerEl) return { cheerPeekers: () => {} };
+
+  const leftWrap = layerEl.querySelector('[data-peeker="left"]');
+  const rightWrap = layerEl.querySelector('[data-peeker="right"]');
+  const state = { left: 0, right: 0 };
+  const timers = { left: 0, right: 0 };
+
+  function bindPeeker(wrap, side) {
+    if (!wrap) return;
+    const btn = wrap.querySelector('.peeker-btn');
+    const bubble = wrap.querySelector('.peeker-bubble');
+    const list = (quips && quips[side]) || ['Մյաու՝ 54-2-ը այստեղ է։ 🐾'];
+
+    function showQuip(customText = null) {
+      const text = customText || list[state[side] % list.length];
+      if (!customText) state[side] += 1;
+      if (bubble) {
+        bubble.textContent = text;
+        bubble.hidden = false;
+      }
+      wrap.classList.add('is-popped');
+      clearTimeout(timers[side]);
+      timers[side] = window.setTimeout(() => {
+        wrap.classList.remove('is-popped');
+        if (bubble) bubble.hidden = true;
+      }, 3200);
+    }
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        showQuip();
+        burstPawHearts(btn);
+      });
+    }
+    return showQuip;
+  }
+
+  const popLeft = bindPeeker(leftWrap, 'left');
+  const popRight = bindPeeker(rightWrap, 'right');
+
+  // Hide side-peeking cats whenever the solemn Armenian Genocide memorial band is visible
+  if (solemnEl && typeof IntersectionObserver !== 'undefined') {
+    const solemnObs = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries.some((e) => e.isIntersecting && !solemnEl.hidden);
+        layerEl.classList.toggle('is-solemn-hidden', isVisible);
+      },
+      { threshold: 0.08 }
+    );
+    solemnObs.observe(solemnEl);
+  }
+
+  return {
+    cheerPeekers() {
+      layerEl.classList.remove('is-solemn-hidden');
+      if (popLeft) popLeft('10 / 10 · Ուռա՜, 54-2։ 🎉');
+      if (popRight) popRight('Շնորհակալ ենք, ընկեր Մանուկյան։ 💐');
+    },
+  };
+}
+
+export function initTapSparkles() {
+  if (prefersReducedMotion()) return;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button && e.button !== 0) return;
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+    // Never show playful tap sparkles inside solemn memorial band or viewer modal
+    if (target.closest('#solemn-band, #slide-viewer-modal')) return;
+
+    const ring = document.createElement('span');
+    ring.className = 'tap-sparkle-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.style.left = `${e.clientX}px`;
+    ring.style.top = `${e.clientY}px`;
+    document.body.appendChild(ring);
+    window.setTimeout(() => ring.remove(), 520);
+  });
 }
 
 export function initScrollReveal() {
@@ -238,8 +349,11 @@ export function initScrollReveal() {
 if (typeof window !== 'undefined') {
   window.SiteEffects = {
     initHeroParticles,
+    burstSlideSparkle,
     burstConfetti,
     burstPawHearts,
+    initPeekerCats,
+    initTapSparkles,
     initScrollReveal,
   };
 }

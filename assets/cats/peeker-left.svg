@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" role="img" aria-label="Ձախ եզրից նայող շիկակարմիր կատվիկ">
+  <defs>
+    <linearGradient id="pkFurL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2AA5C"/>
+      <stop offset="100%" stop-color="#D47E2F"/>
+    </linearGradient>
+  </defs>
+  <!-- Head peeking in from the LEFT edge -->
+  <g transform="translate(-8, 12)">
+    <!-- Ears -->
+    <path d="M18 42 L34 4 Q40 -2 46 6 L66 36 Z" fill="url(#pkFurL)" stroke="#6B3C14" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M30 34 L38 14 L54 34 Z" fill="#F5B8AE"/>
+    <path d="M12 96 L28 134 Q34 140 42 132 L62 104 Z" fill="url(#pkFurL)" stroke="#6B3C14" stroke-width="3.5" stroke-linejoin="round" opacity="0"/>
+    <!-- Rounded Peeking Face -->
+    <ellipse cx="44" cy="76" rx="54" ry="48" fill="url(#pkFurL)" stroke="#6B3C14" stroke-width="3.5"/>
+    <!-- Tabby Stripes -->
+    <path d="M34 32 Q42 44 36 52 M50 30 Q54 44 48 52" fill="none" stroke="#A65514" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Cream Muzzle -->
+    <ellipse cx="64" cy="88" rx="28" ry="22" fill="#FFF7EB"/>
+    <!-- Big Curious Glossy Eyes looking right -->
+    <ellipse cx="52" cy="68" rx="11" ry="12" fill="#1D2230"/>
+    <ellipse cx="82" cy="68" rx="11" ry="12" fill="#1D2230"/>
+    <circle cx="55" cy="64" r="4" fill="#FFFFFF"/>
+    <circle cx="85" cy="64" r="4" fill="#FFFFFF"/>
+    <circle cx="49" cy="72" r="2" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="79" cy="72" r="2" fill="#FFFFFF" opacity="0.8"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="40" cy="84" rx="8" ry="5" fill="#EA8E96" opacity="0.55"/>
+    <ellipse cx="90" cy="84" rx="8" ry="5" fill="#EA8E96" opacity="0.55"/>
+    <!-- Nose & Smile -->
+    <polygon points="68,85 62,79 74,79" fill="#D96B7E"/>
+    <path d="M68 85 L68 90 M68 90 Q62 96 56 91 M68 90 Q74 96 80 91" fill="none" stroke="#6B3C14" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Whiskers -->
+    <g stroke="#6B3C14" stroke-width="2.2" stroke-linecap="round" opacity="0.8">
+      <line x1="88" y1="82" x2="114" y2="76"/>
+      <line x1="90" y1="90" x2="116" y2="92"/>
+      <line x1="86" y1="98" x2="110" y2="106"/>
+    </g>
+    <!-- Cute Little Paws gripping edge -->
+    <ellipse cx="30" cy="126" rx="16" ry="12" fill="#FFF7EB" stroke="#6B3C14" stroke-width="3"/>
+    <ellipse cx="64" cy="126" rx="16" ry="12" fill="#FFF7EB" stroke="#6B3C14" stroke-width="3"/>
+  </g>
+</svg>

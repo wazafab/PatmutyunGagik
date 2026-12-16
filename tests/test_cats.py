@@ -31,6 +31,19 @@ class TestCatMemesAndCopy(unittest.TestCase):
         )
         svg_cats = [m for m in memes if m["image"].endswith(".svg")]
         self.assertEqual(len(svg_cats), 5, "Expected 5 custom SVG cat illustrations")
+        for m in memes:
+            self.assertTrue(m.get("backText"), f"Missing interactive backText on cat meme {m['id']}")
+
+        # Collective 54-2 voice ("մենք" / "54-2") across cat memes
+        meme_blob = " ".join(m["caption"] for m in memes)
+        self.assertIn("մենք", meme_blob.lower())
+        self.assertIn("54-2", meme_blob)
+
+        # Verify side-peeking SVG cats exist
+        for peeker in ("assets/cats/peeker-left.svg", "assets/cats/peeker-right.svg"):
+            p = ROOT / peeker
+            self.assertTrue(p.exists(), f"Missing side-peeking SVG cat: {peeker}")
+            self.assertGreater(p.stat().st_size, 0)
 
         # Verify personal teacher and student details in the closing letter
         letter_blob = " ".join(

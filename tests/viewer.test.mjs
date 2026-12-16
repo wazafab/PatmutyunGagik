@@ -5,6 +5,7 @@ import {
   clampSlideIndex,
   decideSwipeDirection,
   filterPresentations,
+  getSlideTransitionClass,
   createViewerController,
 } from '../js/viewer.js';
 
@@ -368,4 +369,12 @@ test('keydown ignores browser modifier shortcuts like Ctrl++ and Cmd+Z', () => {
   assert.equal(ctrlPlus.defaultPrevented, false);
   assert.equal(metaZ.defaultPrevented, false);
   assert.equal(h.stageEl.classList.contains('is-zoomed'), false);
+});
+
+test('getSlideTransitionClass returns directional 3D flip classes and solemn quiet fade', () => {
+  assert.equal(getSlideTransitionClass(1, false), 'slide-flip-next');
+  assert.equal(getSlideTransitionClass(-1, false), 'slide-flip-prev');
+  assert.equal(getSlideTransitionClass(0, false), 'slide-fade-in');
+  assert.equal(getSlideTransitionClass(1, true), 'slide-fade-solemn');
+  assert.equal(getSlideTransitionClass(-1, true), 'slide-fade-solemn');
 });

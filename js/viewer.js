@@ -1,6 +1,7 @@
 /**
- * Mobile-first full-screen presentation viewer with touch swipe,
- * portrait A4 zoom, keyboard controls, and slide preloading.
+ * Mobile-first full-screen presentation viewer with 3D slide transitions,
+ * touch swipe, portrait A4 zoom, autoplay slideshow, progress bar,
+ * keyboard controls, and slide preloading.
  */
 
 export function clampSlideIndex(index, total) {
@@ -19,6 +20,13 @@ export function decideSwipeDirection(dx, dy, isZoomed, threshold = 48) {
   return dx < 0 ? 1 : -1;
 }
 
+export function getSlideTransitionClass(direction, isSolemn = false) {
+  if (isSolemn) return 'slide-fade-solemn';
+  if (direction > 0) return 'slide-flip-next';
+  if (direction < 0) return 'slide-flip-prev';
+  return 'slide-fade-in';
+}
+
 export function filterPresentations(list, era = 'all') {
   const regular = [];
   const solemn = [];
@@ -34,18 +42,28 @@ export function filterPresentations(list, era = 'all') {
   return { regular, solemn };
 }
 
-export function createViewerController(modalEl, presentations) {
+const SLIDE_ANIM_CLASSES = [
+  'slide-flip-next',
+  'slide-flip-prev',
+  'slide-fade-in',
+  'slide-fade-solemn',
+];
+
+export function createViewerController(modalEl, presentations, options = {}) {
   const byId = new Map((presentations || []).map((p) => [p.id, p]));
+  const onSlideFlip = typeof options.onSlideFlip === 'function' ? options.onSlideFlip : null;
 
   const titleEl = modalEl.querySelector('[data-viewer-title]');
   const periodEl = modalEl.querySelector('[data-viewer-period]');
   const counterEl = modalEl.querySelector('[data-viewer-counter]');
+  const progressEl = modalEl.querySelector('[data-viewer-progress]');
   const stageEl = modalEl.querySelector('[data-viewer-stage]');
   const imgEl = modalEl.querySelector('[data-viewer-image]');
   const thumbsEl = modalEl.querySelector('[data-viewer-thumbs]');
   const prevBtn = modalEl.querySelector('[data-viewer-prev]');
   const nextBtn = modalEl.querySelector('[data-viewer-next]');
   const zoomBtn = modalEl.querySelector('[data-viewer-zoom]');
+  const autoBtn = modalEl.querySelector('[data-viewer-autoplay]');
   const closeBtn = modalEl.querySelector('[data-viewer-close]');
   const downloadEl = modalEl.querySelector('[data-viewer-download]');
   const swipeHintEl = modalEl.querySelector('[data-viewer-hint]');
@@ -57,6 +75,7 @@ export function createViewerController(modalEl, presentations) {
   let swipeHintDismissed = false;
   let lastTapTime = 0;
   let openRafId = 0;
+  let autoplayTimer = 0;
 
   let touchStartX = 0;
   let touchStartY = 0;
@@ -71,6 +90,46 @@ export function createViewerController(modalEl, presentations) {
     touchDeltaX = 0;
     touchDeltaY = 0;
     imgEl.style.transform = '';
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = 0;
+    }
+    if (autoBtn) {
+      autoBtn.setAttribute('aria-pressed', 'false');
+      autoBtn.classList.remove('is-playing');
+      autoBtn.textContent = '▶ Ավտո';
+    }
+  }
+
+  function toggleAutoplay() {
+    if (!activeDeck) return;
+    if (autoplayTimer) {
+      stopAutoplay();
+      return;
+    }
+    setZoom(false);
+    if (currentIndex >= activeDeck.slides.length - 1) {
+      goTo(0, -1, false);
+    }
+    if (autoBtn) {
+      autoBtn.setAttribute('aria-pressed', 'true');
+      autoBtn.classList.add('is-playing');
+      autoBtn.textContent = '❚❚ Կանգ';
+    }
+    autoplayTimer = setInterval(() => {
+      if (!activeDeck) {
+        stopAutoplay();
+        return;
+      }
+      if (currentIndex >= activeDeck.slides.length - 1) {
+        stopAutoplay();
+        return;
+      }
+      goTo(currentIndex + 1, 1, false);
+    }, 3800);
   }
 
   function setBackgroundInert(inert) {
@@ -93,15 +152,28 @@ export function createViewerController(modalEl, presentations) {
 
   function setZoom(zoomed) {
     isZoomed = Boolean(zoomed);
+    if (isZoomed) stopAutoplay();
     stageEl.classList.toggle('is-zoomed', isZoomed);
     if (zoomBtn) {
       zoomBtn.setAttribute('aria-pressed', String(isZoomed));
-      zoomBtn.textContent = isZoomed ? 'Փոքրացնել (1×)' : 'Խոշորացնել (2×)';
+      zoomBtn.textContent = isZoomed ? '1×' : '2× Խոշոր';
     }
     if (!isZoomed) {
       stageEl.scrollTop = 0;
       stageEl.scrollLeft = 0;
     }
+  }
+
+  function triggerSlideAnimation(direction) {
+    const animClass = getSlideTransitionClass(direction, Boolean(activeDeck && activeDeck.solemn));
+    for (const cls of SLIDE_ANIM_CLASSES) {
+      imgEl.classList.remove(cls);
+    }
+    // Restart CSS keyframe cleanly without breaking non-DOM test mocks
+    if (typeof imgEl.offsetWidth === 'number') {
+      void imgEl.offsetWidth;
+    }
+    imgEl.classList.add(animClass);
   }
 
   function renderThumbs(deck) {
@@ -125,13 +197,16 @@ export function createViewerController(modalEl, presentations) {
       num.textContent = String(idx + 1);
 
       btn.append(thumbImg, num);
-      btn.addEventListener('click', () => goTo(idx));
+      btn.addEventListener('click', () => {
+        const dir = idx > currentIndex ? 1 : idx < currentIndex ? -1 : 0;
+        goTo(idx, dir, true);
+      });
       frag.appendChild(btn);
     });
     thumbsEl.appendChild(frag);
   }
 
-  function renderSlide() {
+  function renderSlide(direction = 0) {
     if (!activeDeck) return;
     const total = activeDeck.slides.length;
     currentIndex = clampSlideIndex(currentIndex, total);
@@ -140,8 +215,13 @@ export function createViewerController(modalEl, presentations) {
     imgEl.style.transform = '';
     imgEl.src = src;
     imgEl.alt = `${activeDeck.title} — սլայդ ${currentIndex + 1} / ${total}`;
+    triggerSlideAnimation(direction);
 
     counterEl.textContent = `${currentIndex + 1} / ${total}`;
+    if (progressEl) {
+      const pct = total > 0 ? ((currentIndex + 1) / total) * 100 : 0;
+      progressEl.style.width = `${pct}%`;
+    }
     prevBtn.disabled = currentIndex === 0;
     nextBtn.disabled = currentIndex === total - 1;
 
@@ -155,28 +235,41 @@ export function createViewerController(modalEl, presentations) {
       }
     });
 
+    if (direction !== 0 && !activeDeck.solemn && onSlideFlip) {
+      onSlideFlip(stageEl, direction);
+    }
+
     preloadSlide(activeDeck, currentIndex + 1);
     preloadSlide(activeDeck, currentIndex - 1);
   }
 
-  function goTo(index) {
+  function goTo(index, explicitDirection = null, cancelAuto = true) {
     if (!activeDeck) return;
+    if (cancelAuto) stopAutoplay();
     const nextIdx = clampSlideIndex(index, activeDeck.slides.length);
+    const dir =
+      explicitDirection !== null
+        ? explicitDirection
+        : nextIdx > currentIndex
+        ? 1
+        : nextIdx < currentIndex
+        ? -1
+        : 0;
     if (nextIdx !== currentIndex || !imgEl.getAttribute('src')) {
       setZoom(false);
       currentIndex = nextIdx;
-      renderSlide();
+      renderSlide(dir);
     }
   }
 
   function next() {
     if (!activeDeck) return;
-    goTo(currentIndex + 1);
+    goTo(currentIndex + 1, 1, true);
   }
 
   function prev() {
     if (!activeDeck) return;
-    goTo(currentIndex - 1);
+    goTo(currentIndex - 1, -1, true);
   }
 
   function toggleZoom() {
@@ -195,6 +288,7 @@ export function createViewerController(modalEl, presentations) {
       cancelAnimationFrame(openRafId);
       openRafId = 0;
     }
+    stopAutoplay();
     resetTouchState();
     lastTapTime = 0;
     activeDeck = deck;
@@ -206,6 +300,9 @@ export function createViewerController(modalEl, presentations) {
     titleEl.textContent = deck.title;
     periodEl.textContent = deck.period;
 
+    if (autoBtn) {
+      autoBtn.hidden = Boolean(deck.solemn);
+    }
     if (downloadEl) {
       downloadEl.href = deck.pdf;
       downloadEl.setAttribute('download', `${deck.id}.pdf`);
@@ -215,7 +312,7 @@ export function createViewerController(modalEl, presentations) {
     }
 
     renderThumbs(deck);
-    renderSlide();
+    renderSlide(0);
 
     modalEl.hidden = false;
     setBackgroundInert(true);
@@ -234,6 +331,7 @@ export function createViewerController(modalEl, presentations) {
       cancelAnimationFrame(openRafId);
       openRafId = 0;
     }
+    stopAutoplay();
     activeDeck = null;
     resetTouchState();
     lastTapTime = 0;
@@ -254,13 +352,13 @@ export function createViewerController(modalEl, presentations) {
   nextBtn.addEventListener('click', next);
   closeBtn.addEventListener('click', close);
   if (zoomBtn) zoomBtn.addEventListener('click', toggleZoom);
+  if (autoBtn) autoBtn.addEventListener('click', toggleAutoplay);
 
-  // Backdrop click closes only if clicking directly outside the viewer panel
   modalEl.addEventListener('click', (e) => {
     if (e.target === modalEl) close();
   });
 
-  // Touch swipe & double-tap zoom on stage (ignoring touches on buttons/links)
+  // Touch swipe with subtle 3D tilt drag & double-tap zoom (ignoring button taps)
   stageEl.addEventListener(
     'touchstart',
     (e) => {
@@ -296,8 +394,12 @@ export function createViewerController(modalEl, presentations) {
       touchDeltaY = touch.clientY - touchStartY;
 
       if (!isZoomed && Math.abs(touchDeltaX) > Math.abs(touchDeltaY) * 1.25 && Math.abs(touchDeltaX) > 12) {
-        const damped = Math.max(-90, Math.min(90, touchDeltaX * 0.42));
-        imgEl.style.transform = `translateX(${damped}px)`;
+        const damped = Math.max(-100, Math.min(100, touchDeltaX * 0.44));
+        const tilt = activeDeck.solemn ? 0 : Math.max(-6, Math.min(6, damped * 0.055));
+        imgEl.style.transform =
+          tilt === 0
+            ? `translateX(${damped}px)`
+            : `perspective(1200px) translateX(${damped}px) rotateY(${tilt}deg)`;
       } else {
         imgEl.style.transform = '';
       }
@@ -324,7 +426,6 @@ export function createViewerController(modalEl, presentations) {
       return;
     }
 
-    // Double-tap on slide toggles zoom cleanly
     if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
       const now = Date.now();
       if (now - lastTapTime < 280) {
@@ -336,7 +437,6 @@ export function createViewerController(modalEl, presentations) {
     }
   });
 
-  // Single document keyboard listener (never duplicated)
   document.addEventListener('keydown', (e) => {
     if (!activeDeck) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -352,16 +452,22 @@ export function createViewerController(modalEl, presentations) {
     } else if (e.key === 'z' || e.key === 'Z' || e.key === '+') {
       e.preventDefault();
       toggleZoom();
+    } else if (e.key === ' ') {
+      if (!activeDeck.solemn) {
+        e.preventDefault();
+        toggleAutoplay();
+      }
     }
   });
 
-  return { open, close, goTo, next, prev, toggleZoom };
+  return { open, close, goTo, next, prev, toggleZoom, toggleAutoplay, stopAutoplay };
 }
 
 if (typeof window !== 'undefined') {
   window.SlideViewer = {
     clampSlideIndex,
     decideSwipeDirection,
+    getSlideTransitionClass,
     filterPresentations,
     createViewerController,
   };

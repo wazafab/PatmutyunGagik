@@ -4,16 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#1B3A6B">
-  <title>Հարգելի ընկեր Մանուկյան · Ղամբարյան Գագիկի տարվա աշխատանքները</title>
-  <meta name="description" content="Ուսումնական տարվա ամփոփիչ պատմական շնորհանդեսների հավաքածու՝ նվիրված ընկեր Մանուկյանին՝ Ղամբարյան Գագիկի (2-րդ կուրս, 54-2 խումբ) կողմից։">
+  <title>Սիրելի ընկեր Մանուկյան · 54-2 խումբ և Ղամբարյան Գագիկ</title>
+  <meta name="description" content="Ուսումնական տարվա 9 պատմական շնորհանդեսները՝ նվիրված ընկեր Մանուկյանին՝ Ղամբարյան Գագիկի և 54-2 խմբի կողմից։">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%231B3A6B'/%3E%3Cpath d='M18 6 C21 11 26 12 28 16 C23 17 21 19 18 18 C22 21 23 26 19 30 C18 25 17 22 18 18 C14 21 11 24 8 20 C13 19 15 17 18 18 C14 15 12 11 16 7 C17 12 18 14 18 18 Z' fill='%23F4CE80'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#works">Անցնել աշխատանքներին</a>
+
+  <!-- Side-Peeking Interactive SVG Cats (auto-hide when #solemn-band is visible) -->
+  <div id="peeker-layer" class="peeker-layer" aria-label="Կողքից նայող կատվիկներ">
+    <div class="peeker peeker-left" data-peeker="left">
+      <button type="button" class="peeker-btn" aria-label="Սեղմել ձախ կատվիկին">
+        <img src="assets/cats/peeker-left.svg" alt="Ձախ եզրից նայող կատվիկ" width="110" height="126" decoding="async">
+      </button>
+      <div class="peeker-bubble" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="peeker peeker-right" data-peeker="right">
+      <div class="peeker-bubble" role="status" aria-live="polite" hidden></div>
+      <button type="button" class="peeker-btn" aria-label="Սեղմել աջ կատվիկին">
+        <img src="assets/cats/peeker-right.svg" alt="Աջ եզրից նայող կատվիկ" width="110" height="126" decoding="async">
+      </button>
+    </div>
+  </div>
 
   <!-- Top Navigation -->
   <header class="site-nav" aria-label="Հիմնական նավիգացիա">
@@ -25,7 +43,7 @@
         </svg>
         <span class="brand-text">
           <strong>Հայոց պատմություն</strong>
-          <small>Ղամբարյան Գագիկ · 54-2</small>
+          <small>54-2 խումբ · Ղամբարյան Գագիկ</small>
         </span>
       </a>
 
@@ -49,26 +67,23 @@
           <span class="corner-ornament corner-bl" aria-hidden="true"></span>
           <span class="corner-ornament corner-br" aria-hidden="true"></span>
 
-          <div class="hero-pill">Ուսումնական տարվա ամփոփիչ հավաքածու</div>
-          <h1 id="hero-title" class="hero-title">Հարգելի և սիրելի ընկեր Մանուկյան</h1>
+          <div class="hero-pill">✦ Ուսումնական տարվա նվեր ✦</div>
+          <h1 id="hero-title" class="hero-title">Սիրելի ընկեր Մանուկյան</h1>
           <p class="hero-lead">
-            Այս ուսումնական տարվա ընթացքում մենք միասին ճամփորդեցինք Հայոց պատմության երկու հազարամյակներով՝
-            Տիգրան Մեծի տերությունից մինչև մեր նորագույն պետականությունը։ Որպեսզի իմ պատրաստած բոլոր
-            շնորհանդեսները միշտ հարմար լինեն դիտելու նույնիսկ հեռախոսով, հավաքեցի դրանք մեկ գեղեցիկ անկյունում՝
-            համեմելով մի քանի բարի կատվիկներով ու անմեղ պատմական ժպիտներով։
+            Մեր տարվա 9 պատմական ճամփորդությունները՝ մեկ գեղեցիկ էջում, բարի կատվիկներով ու 54-2-ի ջերմ ժպիտով։
           </p>
 
           <div class="author-seal">
-            <div class="author-seal-dot" aria-hidden="true">Գ</div>
+            <div class="author-seal-dot" aria-hidden="true">54</div>
             <div>
-              <div class="author-name">Ղամբարյան Գագիկ</div>
-              <div class="author-meta">2-րդ կուրս · 54-2 խումբ</div>
+              <div class="author-name">Ղամբարյան Գագիկ · 54-2 խումբ</div>
+              <div class="author-meta">2-րդ կուրս · Հայոց պատմություն</div>
             </div>
           </div>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#works">Դիտել աշխատանքները</a>
-            <a class="btn btn-secondary" href="#cats">Տեսնել կատվիկներին</a>
+            <a class="btn btn-primary" href="#works">Դիտել շնորհանդեսները</a>
+            <a class="btn btn-secondary" href="#cats">Կատվիկների անկյուն</a>
           </div>
         </div>
 
@@ -83,7 +98,7 @@
             >
           </div>
           <div class="hero-cat-bubble">
-            «Երբ փորձում ես հիշել՝ Արշակունիներն են առաջինը, թե՞ Արտաշեսյանները…»
+            «Երբ մենք՝ ամբողջ 54-2-ով, փորձում ենք հիշել՝ Արշակունիներն են առաջինը, թե՞ Արտաշեսյանները…»
           </div>
         </aside>
       </div>
@@ -94,19 +109,19 @@
       <div class="container stats-grid">
         <div class="stat-item" data-reveal>
           <span class="stat-value">9</span>
-          <span class="stat-label">Պատմական աշխատանք</span>
+          <span class="stat-label">Աշխատանք</span>
         </div>
         <div class="stat-item" data-reveal>
           <span class="stat-value">96</span>
-          <span class="stat-label">Սլայդ և էջ մեկ տեղում</span>
+          <span class="stat-label">Սլայդ և էջ</span>
         </div>
         <div class="stat-item" data-reveal>
           <span class="stat-value">2000+</span>
-          <span class="stat-label">Տարվա հայոց պատմություն</span>
+          <span class="stat-label">Տարվա պատմություն</span>
         </div>
         <div class="stat-item" data-reveal>
           <span class="stat-value">∞</span>
-          <span class="stat-label">Շնորհակալություն Ձեզ</span>
+          <span class="stat-label">Շնորհակալություն</span>
         </div>
       </div>
     </section>
@@ -115,27 +130,27 @@
     <section id="cats" class="cats-section" aria-labelledby="cats-heading">
       <div class="container">
         <div class="section-header" data-reveal>
-          <h2 id="cats-heading" class="section-title">Կատվիկների պատմական անկյուն</h2>
+          <h2 id="cats-heading" class="section-title">54-2-ի կատվային անկյունը</h2>
           <p class="section-subtitle">
-            Մի քիչ բարի ժպիտ՝ մինչ սլայդներին անցնելը։ Բոլոր կատվիկները խաղաղասեր են և հավատարմորեն օգնել են սլայդները պատրաստելիս։
+            Սեղմեք կատվիկների վրա՝ մեր խմբի փոքրիկ գաղտնիքները բացելու համար 🐾
           </p>
         </div>
 
         <!-- Interactive Pet-the-Cat Widget -->
         <div class="pet-box" data-reveal>
           <div class="pet-box-content">
-            <span class="pet-label">Օրվա կատվային պատմական միտքը</span>
+            <span class="pet-label">54-2-ի օրվա կատվային միտքը</span>
             <p id="cat-fortune-text" class="pet-quote" aria-live="polite"></p>
           </div>
           <div class="pet-box-controls">
             <button id="pet-cat-btn" type="button" class="btn btn-gold">
-              🐾 Շոյել կատվիկին և կարդալ ուրիշ մեմ
+              🐾 Շոյել կատվիկին
             </button>
             <span id="pet-counter" class="pet-counter">Շոյվել է՝ 0 անգամ</span>
           </div>
         </div>
 
-        <!-- Cat Meme Polaroids -->
+        <!-- Interactive Tap-to-Reveal Cat Meme Polaroids -->
         <div id="cat-memes-grid" class="cat-grid" aria-live="polite"></div>
       </div>
     </section>
@@ -146,8 +161,7 @@
         <div class="section-header" data-reveal>
           <h2 id="works-heading" class="section-title">Ուսումնական տարվա աշխատանքները</h2>
           <p class="section-subtitle">
-            Դասավորված են ժամանակագրական հերթականությամբ՝ Տիգրան Մեծից մինչև Երրորդ հանրապետություն։
-            Սեղմեք ցանկացած քարտի վրա՝ հեռախոսով ազատ սահեցնելով դիտելու կամ PDF ներբեռնելու համար։
+            Սեղմեք ցանկացած քարտի վրա՝ սլայդները գեղեցիկ էֆեկտով թերթելու կամ PDF պահպանելու համար
           </p>
         </div>
 
@@ -162,7 +176,7 @@
             Նոր շրջան <span class="tab-count">1</span>
           </button>
           <button type="button" role="tab" class="era-tab" data-era="modern" aria-selected="false">
-            Նորագույն շրջան <span class="tab-count">3</span>
+            Նորագույն <span class="tab-count">3</span>
           </button>
         </div>
 
@@ -174,7 +188,7 @@
       </div>
     </section>
 
-    <!-- Heartfelt Closing Thank-You Letter -->
+    <!-- Heartfelt Closing Thank-You Letter + Interactive 10/10 Teacher Stamp -->
     <section id="letter" class="letter-section" aria-labelledby="letter-heading">
       <div class="container">
         <article class="letter-card" data-reveal>
@@ -182,15 +196,26 @@
             <h2 id="letter-heading" class="letter-greeting"></h2>
             <div id="letter-paragraphs" class="letter-prose"></div>
 
-            <div class="letter-signature">
-              <p class="signature-lead">Խորին հարգանքով և երախտագիտությամբ՝</p>
-              <p id="letter-sign-name" class="signature-name"></p>
-              <p id="letter-sign-meta" class="signature-meta"></p>
+            <div class="letter-signature-row">
+              <div class="letter-signature">
+                <p class="signature-lead">Սիրով և երախտագիտությամբ՝</p>
+                <p id="letter-sign-name" class="signature-name"></p>
+                <p id="letter-sign-meta" class="signature-meta"></p>
+              </div>
+
+              <!-- Interactive Teacher Wax Stamp -->
+              <div id="teacher-stamp" class="teacher-stamp" aria-hidden="true">
+                <div class="stamp-ring">
+                  <span class="stamp-top">ԳԵՐԱԶԱՆՑ</span>
+                  <strong class="stamp-score">10 / 10</strong>
+                  <span class="stamp-bottom">54-2 ԽՈՒՄԲ</span>
+                </div>
+              </div>
             </div>
 
             <div class="letter-celebrate">
               <button id="celebrate-btn" type="button" class="btn btn-primary">
-                ✨ Տոնել ուսումնական տարվա ավարտը
+                ✨ Դնել 10 բալի կնիքը և տոնել
               </button>
               <p id="celebrate-toast" class="celebrate-toast" role="status" aria-live="polite" hidden></p>
             </div>
@@ -206,7 +231,7 @@
               loading="lazy"
               decoding="async"
             >
-            <figcaption>Ծաղիկներ՝ Ձեր բարի ժպիտի ու համբերության համար</figcaption>
+            <figcaption>Ծաղիկներ՝ մեր ամբողջ 54-2-ից</figcaption>
           </figure>
         </article>
       </div>
@@ -215,7 +240,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Պատրաստված է սիրով՝ <strong>ընկեր Մանուկյանի</strong> համար · <strong>Ղամբարյան Գագիկ</strong> (2-րդ կուրս, 54-2 խումբ)</p>
+      <p>Պատրաստված է սիրով՝ <strong>ընկեր Մանուկյանի</strong> համար · <strong>Ղամբարյան Գագիկ և 54-2 խումբ</strong></p>
     </div>
   </footer>
 
@@ -235,15 +260,21 @@
           <h3 id="viewer-title-el" class="viewer-title" data-viewer-title></h3>
         </div>
         <div class="viewer-top-actions">
+          <button type="button" class="viewer-btn viewer-btn-auto" data-viewer-autoplay aria-pressed="false">
+            ▶ Ավտո
+          </button>
           <button type="button" class="viewer-btn" data-viewer-zoom aria-pressed="false">
-            Խոշորացնել (2×)
+            2× Խոշոր
           </button>
           <a class="viewer-btn viewer-btn-pdf" data-viewer-download href="#" download>
-            Ներբեռնել PDF
+            PDF
           </a>
           <button type="button" class="viewer-btn viewer-btn-close" data-viewer-close aria-label="Փակել դիտիչը">
-            Փակել ✕
+            ✕
           </button>
+        </div>
+        <div class="viewer-progress-track" aria-hidden="true">
+          <div class="viewer-progress-bar" data-viewer-progress></div>
         </div>
       </header>
 
@@ -253,7 +284,7 @@
         </button>
 
         <div class="viewer-canvas-wrap">
-          <img class="viewer-image" data-viewer-image src="" alt="" decoding="async">
+          <img class="viewer-image" data-viewer-image alt="" decoding="async">
         </div>
 
         <button type="button" class="viewer-arrow viewer-arrow-next" data-viewer-next aria-label="Հաջորդ սլայդ">
@@ -262,7 +293,7 @@
       </div>
 
       <div class="viewer-swipe-hint" data-viewer-hint>
-        Սահեցրեք ձախ կամ աջ՝ էջերը թերթելու համար · կրկնակի հպում՝ խոշորացնելու համար
+        Սահեցրեք ձախ կամ աջ · կրկնակի հպում՝ խոշորացնելու համար
       </div>
 
       <footer class="viewer-bottombar">
