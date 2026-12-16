@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Ուրախ ժպտացող կատվիկ՝ բարձրացրած թաթիկով և ոսկե աստղիկներով">
+  <defs>
+    <radialGradient id="bg4" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FBF3E4"/>
+      <stop offset="100%" stop-color="#F2DEC0"/>
+    </radialGradient>
+    <linearGradient id="softCat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F9FC"/>
+      <stop offset="100%" stop-color="#DFE4EE"/>
+    </linearGradient>
+    <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBE08C"/>
+      <stop offset="100%" stop-color="#C6923A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="480" fill="url(#bg4)"/>
+
+  <!-- Celebratory Confetti & Sparkles -->
+  <g>
+    <path d="M84 114 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6z" fill="#C6923A"/>
+    <path d="M402 104 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="#9E2A3B"/>
+    <circle cx="118" cy="212" r="6" fill="#1B3A6B" opacity="0.45"/>
+    <circle cx="386" cy="242" r="7" fill="#C6923A" opacity="0.65"/>
+    <rect x="132" y="76" width="16" height="8" rx="4" fill="#9E2A3B" transform="rotate(-24 140 80)"/>
+    <rect x="336" y="72" width="16" height="8" rx="4" fill="#1B3A6B" transform="rotate(28 344 76)"/>
+  </g>
+
+  <!-- Golden Achievement Seal (10/10 vibe) -->
+  <g transform="translate(362, 166) rotate(10)">
+    <circle r="44" fill="url(#starGold)" stroke="#7A5212" stroke-width="3.5"/>
+    <circle r="35" fill="none" stroke="#FFFDF7" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="0" y="13" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#1B3A6B">10</text>
+  </g>
+
+  <!-- Cat Body -->
+  <ellipse cx="228" cy="390" rx="102" ry="96" fill="url(#softCat)" stroke="#3B475C" stroke-width="4"/>
+  <!-- Cute Lapis Bowtie -->
+  <g transform="translate(228, 344)">
+    <polygon points="-32,-14 0,0 -32,14" fill="#9E2A3B" stroke="#5A1520" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="32,-14 0,0 32,14" fill="#9E2A3B" stroke="#5A1520" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle r="8" fill="#F4CE80" stroke="#5A1520" stroke-width="2.5"/>
+  </g>
+
+  <!-- Cat Ears -->
+  <path d="M138 220 L132 128 Q132 116 144 122 L198 170 Z" fill="#9EA9BC" stroke="#3B475C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M148 202 L145 144 L184 176 Z" fill="#F4B6C2"/>
+  <path d="M318 220 L324 128 Q324 116 312 122 L258 170 Z" fill="#9EA9BC" stroke="#3B475C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M308 202 L311 144 L272 176 Z" fill="#F4B6C2"/>
+
+  <!-- Cat Head -->
+  <ellipse cx="228" cy="244" rx="100" ry="88" fill="url(#softCat)" stroke="#3B475C" stroke-width="4"/>
+  <!-- Soft Grey Cap Pattern -->
+  <path d="M142 198 Q186 156 228 156 Q270 156 314 198 Q266 184 228 198 Q190 184 142 198 Z" fill="#9EA9BC"/>
+
+  <!-- Joyful Happy Smiling Arched Eyes (^ ^) -->
+  <path d="M168 242 Q188 216 208 242" fill="none" stroke="#1D2230" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M248 242 Q268 216 288 242" fill="none" stroke="#1D2230" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Warm Rosy Cheeks -->
+  <ellipse cx="158" cy="264" rx="18" ry="11" fill="#F08A9B" opacity="0.52"/>
+  <ellipse cx="298" cy="264" rx="18" ry="11" fill="#F08A9B" opacity="0.52"/>
+
+  <!-- Happy Open Cat Smile -->
+  <polygon points="228,264 218,254 238,254" fill="#D96B84"/>
+  <path d="M204 274 Q228 308 252 274 Q228 282 204 274 Z" fill="#9E2A3B" stroke="#3B475C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M214 286 Q228 296 242 286" fill="none" stroke="#F49AA8" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Whiskers -->
+  <g stroke="#3B475C" stroke-width="2.6" stroke-linecap="round" opacity="0.72">
+    <line x1="154" y1="258" x2="106" y2="250"/>
+    <line x1="154" y1="272" x2="106" y2="278"/>
+    <line x1="302" y1="258" x2="350" y2="250"/>
+    <line x1="302" y1="272" x2="350" y2="278"/>
+  </g>
+
+  <!-- Raised Cheerful Waving Paw with Pink Toe Beans -->
+  <g transform="translate(336, 304) rotate(14)">
+    <ellipse cx="0" cy="36" rx="28" ry="52" fill="#F8F9FC" stroke="#3B475C" stroke-width="4"/>
+    <ellipse cx="0" cy="8" rx="14" ry="11" fill="#F29EB0"/>
+    <circle cx="-13" cy="-8" r="5.5" fill="#F29EB0"/>
+    <circle cx="0" cy="-14" r="5.5" fill="#F29EB0"/>
+    <circle cx="13" cy="-8" r="5.5" fill="#F29EB0"/>
+  </g>
+</svg>

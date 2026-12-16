@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Հին պատմական մագաղաթին զարմացած նայող շիկակարմիր կատվիկ">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F2DFC6"/>
+    </radialGradient>
+    <linearGradient id="ginger" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2A452"/>
+      <stop offset="100%" stop-color="#D97A2B"/>
+    </linearGradient>
+    <linearGradient id="scrollGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7CE9C"/>
+      <stop offset="50%" stop-color="#FFF7E6"/>
+      <stop offset="100%" stop-color="#E7CE9C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="480" fill="url(#bg3)"/>
+
+  <!-- Comic Surprise Lines -->
+  <g stroke="#9E2A3B" stroke-width="4.5" stroke-linecap="round" opacity="0.72">
+    <line x1="94" y1="92" x2="118" y2="114"/>
+    <line x1="72" y1="142" x2="104" y2="148"/>
+    <line x1="386" y1="92" x2="362" y2="114"/>
+    <line x1="408" y1="142" x2="376" y2="148"/>
+    <line x1="240" y1="44" x2="240" y2="74"/>
+  </g>
+
+  <!-- Cat Body -->
+  <ellipse cx="240" cy="364" rx="98" ry="86" fill="url(#ginger)" stroke="#753E12" stroke-width="4"/>
+  <ellipse cx="240" cy="378" rx="54" ry="52" fill="#FFF4E3"/>
+
+  <!-- Cat Ears (perked straight up in surprise) -->
+  <path d="M150 202 L134 102 Q134 90 148 96 L206 154 Z" fill="url(#ginger)" stroke="#753E12" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M158 182 L149 118 L192 158 Z" fill="#F5B8AE"/>
+  <path d="M330 202 L346 102 Q346 90 332 96 L274 154 Z" fill="url(#ginger)" stroke="#753E12" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M322 182 L331 118 L288 158 Z" fill="#F5B8AE"/>
+
+  <!-- Cat Head -->
+  <ellipse cx="240" cy="226" rx="100" ry="88" fill="url(#ginger)" stroke="#753E12" stroke-width="4"/>
+  <path d="M222 146 L224 176 M240 140 L240 174 M258 146 L256 176" stroke="#B55B18" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Huge Wide-Eyed Shocked Eyes -->
+  <g>
+    <circle cx="196" cy="222" r="28" fill="#FFFFFF" stroke="#753E12" stroke-width="3.5"/>
+    <circle cx="284" cy="222" r="28" fill="#FFFFFF" stroke="#753E12" stroke-width="3.5"/>
+    <circle cx="198" cy="224" r="17" fill="#1D2230"/>
+    <circle cx="282" cy="224" r="17" fill="#1D2230"/>
+    <circle cx="191" cy="216" r="6.5" fill="#FFFFFF"/>
+    <circle cx="204" cy="231" r="3" fill="#FFFFFF"/>
+    <circle cx="275" cy="216" r="6.5" fill="#FFFFFF"/>
+    <circle cx="288" cy="231" r="3" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Tiny Surprised "O" Mouth -->
+  <polygon points="240,254 230,244 250,244" fill="#D96B7A"/>
+  <ellipse cx="240" cy="272" rx="12" ry="15" fill="#9E2A3B" stroke="#753E12" stroke-width="3"/>
+  <ellipse cx="240" cy="279" rx="7" ry="5" fill="#E98897"/>
+
+  <!-- Whiskers -->
+  <g stroke="#753E12" stroke-width="2.6" stroke-linecap="round" opacity="0.78">
+    <line x1="164" y1="248" x2="112" y2="238"/>
+    <line x1="162" y1="262" x2="110" y2="266"/>
+    <line x1="316" y1="248" x2="368" y2="238"/>
+    <line x1="318" y1="262" x2="370" y2="266"/>
+  </g>
+
+  <!-- Unrolled Ancient Historical Scroll in Front -->
+  <g transform="translate(52, 332)">
+    <!-- Wooden Rollers -->
+    <rect x="0" y="0" width="22" height="106" rx="10" fill="#9E2A3B" stroke="#5A1520" stroke-width="3"/>
+    <rect x="354" y="0" width="22" height="106" rx="10" fill="#9E2A3B" stroke="#5A1520" stroke-width="3"/>
+    <!-- Parchment Body -->
+    <rect x="18" y="8" width="340" height="90" rx="4" fill="url(#scrollGrad)" stroke="#9C7130" stroke-width="3"/>
+    <!-- Timeline Line & Historical Nodes inside Scroll -->
+    <line x1="44" y1="54" x2="332" y2="54" stroke="#1B3A6B" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#9E2A3B" stroke="#FFFDF8" stroke-width="2">
+      <circle cx="56" cy="54" r="7"/>
+      <circle cx="114" cy="54" r="7"/>
+      <circle cx="174" cy="54" r="7"/>
+      <circle cx="236" cy="54" r="7"/>
+      <circle cx="316" cy="54" r="7"/>
+    </g>
+    <!-- Stylized map mountains & wave marks -->
+    <path d="M74 36 L86 22 L98 36 M192 38 L206 20 L220 38 M264 36 L276 24 L288 36" fill="none" stroke="#C6923A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="56" y1="76" x2="140" y2="76" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+    <line x1="166" y1="76" x2="318" y2="76" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- Raised Surprised Paws Holding Scroll Edges -->
+  <ellipse cx="112" cy="342" rx="26" ry="20" fill="#FFF4E3" stroke="#753E12" stroke-width="3.5"/>
+  <ellipse cx="368" cy="342" rx="26" ry="20" fill="#FFF4E3" stroke="#753E12" stroke-width="3.5"/>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Գիշերը նոութբուքի մոտ սլայդներ պատրաստող ակնոցավոր կատվիկ">
+  <defs>
+    <linearGradient id="nightBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162844"/>
+      <stop offset="65%" stop-color="#223D6B"/>
+      <stop offset="100%" stop-color="#2D4A78"/>
+    </linearGradient>
+    <radialGradient id="screenGlow" cx="50%" cy="68%" r="45%">
+      <stop offset="0%" stop-color="#FCE4A6" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FCE4A6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="catGray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDEAE6"/>
+      <stop offset="100%" stop-color="#CFC8C0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Night Study Backdrop -->
+  <rect width="480" height="480" fill="url(#nightBg)"/>
+  <rect width="480" height="480" fill="url(#screenGlow)"/>
+
+  <!-- Window with crescent moon & stars -->
+  <rect x="38" y="36" width="124" height="148" rx="14" fill="#101D33" stroke="#C6923A" stroke-width="3" opacity="0.85"/>
+  <path d="M116 74 A22 22 0 1 1 92 102 A17 17 0 1 0 116 74 Z" fill="#F9DF8B"/>
+  <circle cx="66" cy="70" r="2.6" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="82" cy="126" r="2.2" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="134" cy="118" r="2.8" fill="#F9DF8B" opacity="0.8"/>
+
+  <!-- Wall Clock showing 02:14 -->
+  <g transform="translate(392, 92)">
+    <circle r="38" fill="#FAF6EE" stroke="#C6923A" stroke-width="4"/>
+    <circle r="3" fill="#1D2230"/>
+    <line x1="0" y1="0" x2="14" y2="-10" stroke="#1D2230" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="24" y2="-3" stroke="#9E2A3B" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stack of History Books on Right -->
+  <g transform="translate(344, 290)">
+    <rect x="0" y="54" width="106" height="24" rx="5" fill="#9E2A3B" stroke="#5A1520" stroke-width="2.5"/>
+    <line x1="12" y1="66" x2="94" y2="66" stroke="#F4CE80" stroke-width="2"/>
+    <rect x="8" y="30" width="96" height="24" rx="5" fill="#1B3A6B" stroke="#0F203D" stroke-width="2.5"/>
+    <line x1="20" y1="42" x2="90" y2="42" stroke="#F4CE80" stroke-width="2"/>
+    <rect x="14" y="6" width="88" height="24" rx="5" fill="#C6923A" stroke="#7A5618" stroke-width="2.5"/>
+  </g>
+
+  <!-- Steaming Cup of Tea on Left -->
+  <g transform="translate(46, 314)">
+    <path d="M16 -24 Q10 -36 18 -46 M32 -20 Q26 -34 34 -46" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <rect x="4" y="0" width="48" height="50" rx="10" fill="#FAF6EE" stroke="#9E2A3B" stroke-width="3"/>
+    <path d="M52 12 C68 12 68 38 52 38" fill="none" stroke="#FAF6EE" stroke-width="5"/>
+    <circle cx="28" cy="25" r="8" fill="#9E2A3B" opacity="0.8"/>
+  </g>
+
+  <!-- Wooden Desk Surface -->
+  <rect x="0" y="362" width="480" height="118" fill="#7D4E2D"/>
+  <rect x="0" y="362" width="480" height="10" fill="#9B6640"/>
+
+  <!-- Cat Body Behind Laptop -->
+  <ellipse cx="240" cy="336" rx="88" ry="66" fill="url(#catGray)" stroke="#4A4540" stroke-width="4"/>
+
+  <!-- Cat Ears -->
+  <path d="M160 222 L154 146 Q154 136 165 141 L212 182 Z" fill="url(#catGray)" stroke="#4A4540" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M168 202 L166 158 L198 184 Z" fill="#F2B5A7"/>
+  <path d="M320 222 L326 146 Q326 136 315 141 L268 182 Z" fill="url(#catGray)" stroke="#4A4540" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M312 202 L314 158 L282 184 Z" fill="#F2B5A7"/>
+
+  <!-- Cat Head -->
+  <ellipse cx="240" cy="248" rx="92" ry="82" fill="url(#catGray)" stroke="#4A4540" stroke-width="4"/>
+  <!-- Cute grey ear patch -->
+  <path d="M180 182 Q212 214 234 188 Q210 166 180 182 Z" fill="#A8A199"/>
+
+  <!-- Focused Sleepy Eyes behind Round Gold Glasses -->
+  <g>
+    <ellipse cx="204" cy="246" rx="15" ry="14" fill="#1D2230"/>
+    <ellipse cx="276" cy="246" rx="15" ry="14" fill="#1D2230"/>
+    <!-- Sleepy top lids -->
+    <rect x="184" y="226" width="40" height="14" fill="#E6E1DB"/>
+    <rect x="256" y="226" width="40" height="14" fill="#E6E1DB"/>
+    <line x1="187" y1="240" x2="221" y2="240" stroke="#4A4540" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="259" y1="240" x2="293" y2="240" stroke="#4A4540" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Screen reflections in eyes -->
+    <circle cx="200" cy="248" r="4.5" fill="#FFFDF7"/>
+    <circle cx="272" cy="248" r="4.5" fill="#FFFDF7"/>
+
+    <!-- Round Golden Glasses -->
+    <circle cx="204" cy="248" r="24" fill="#FFFFFF" fill-opacity="0.16" stroke="#D49E3B" stroke-width="4"/>
+    <circle cx="276" cy="248" r="24" fill="#FFFFFF" fill-opacity="0.16" stroke="#D49E3B" stroke-width="4"/>
+    <path d="M228 248 Q240 242 252 248" fill="none" stroke="#D49E3B" stroke-width="4"/>
+  </g>
+
+  <!-- Nose & Determined Little Mouth -->
+  <polygon points="240,274 231,264 249,264" fill="#D47488"/>
+  <path d="M240 274 L240 282 M230 284 Q240 280 250 284" fill="none" stroke="#4A4540" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Whiskers -->
+  <g stroke="#4A4540" stroke-width="2.4" stroke-linecap="round" opacity="0.75">
+    <line x1="176" y1="266" x2="132" y2="262"/>
+    <line x1="176" y1="278" x2="130" y2="282"/>
+    <line x1="304" y1="266" x2="348" y2="262"/>
+    <line x1="304" y1="278" x2="350" y2="282"/>
+  </g>
+
+  <!-- Open Laptop in Foreground -->
+  <g transform="translate(120, 304)">
+    <!-- Back of Laptop Lid -->
+    <rect x="14" y="0" width="212" height="122" rx="12" fill="#E3E7EE" stroke="#364152" stroke-width="4"/>
+    <!-- Cute golden paw logo on laptop back -->
+    <g fill="#C6923A" transform="translate(120, 62)">
+      <ellipse cx="0" cy="7" rx="12" ry="10"/>
+      <circle cx="-13" cy="-8" r="5"/>
+      <circle cx="-4" cy="-14" r="5"/>
+      <circle cx="6" cy="-14" r="5"/>
+      <circle cx="14" cy="-8" r="5"/>
+    </g>
+    <!-- Laptop Base -->
+    <rect x="0" y="116" width="240" height="14" rx="6" fill="#C4CBD6" stroke="#364152" stroke-width="3.5"/>
+  </g>
+
+  <!-- Tiny Paws Typing -->
+  <ellipse cx="164" cy="310" rx="18" ry="12" fill="#FAF6EE" stroke="#4A4540" stroke-width="3"/>
+  <ellipse cx="316" cy="310" rx="18" ry="12" fill="#FAF6EE" stroke="#4A4540" stroke-width="3"/>
+</svg>

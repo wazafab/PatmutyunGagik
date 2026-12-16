@@ -29,6 +29,8 @@ class TestCatMemesAndCopy(unittest.TestCase):
             any("thinking-cat.webp" in m["image"] for m in memes),
             "User uploaded thinking-cat.webp must be included in CAT_MEMES",
         )
+        svg_cats = [m for m in memes if m["image"].endswith(".svg")]
+        self.assertEqual(len(svg_cats), 5, "Expected 5 custom SVG cat illustrations")
 
         # Verify personal teacher and student details in the closing letter
         letter_blob = " ".join(

@@ -9,36 +9,36 @@ window.CAT_MEMES = [
     "caption": "«Երբ ընկեր Մանուկյանը հարցնում է տարեթիվը, ու դու ամբողջ ուժով վերլուծում ես դարաշրջանը…»"
   },
   {
-    "id": "vase-history-cat",
-    "image": "assets/cats/vase-history-cat.webp",
-    "tag": "Հնագիտական պահ",
-    "alt": "Հին զարդանախշ սափորի միջից զվարճալի նայող կատվիկ",
-    "caption": "«Երբ փորձում ես թաքնվել հին սափորի մեջ, որ գրատախտակի մոտ չկանչեն… բայց իրականում դասը պատրաստ ես»"
+    "id": "king-tigran-cat",
+    "image": "assets/cats/king-tigran-cat.svg",
+    "tag": "Տիգրան Մեծ ռեժիմ",
+    "alt": "Տիգրան Մեծի ոսկե թագով հպարտ կատվիկ",
+    "caption": "«Ես՝ երբ պատմության դասին մեկ տարեթիվ առաջին փորձից ճիշտ ասացի»"
   },
   {
     "id": "late-night-slides-cat",
-    "image": "assets/cats/late-night-slides-cat.webp",
+    "image": "assets/cats/late-night-slides-cat.svg",
     "tag": "Գիշերային սլայդներ",
     "alt": "Ակնոցավոր քնկոտ կատվիկ՝ նոութբուքի և պատմության գրքերի մոտ",
     "caption": "«Գագիկը գիշերվա 02։14-ին՝ վաղվա շնորհանդեսի վերջին սլայդը սիրունացնելիս»"
   },
   {
     "id": "timeline-shock-cat",
-    "image": "assets/cats/timeline-shock-cat.webp",
+    "image": "assets/cats/timeline-shock-cat.svg",
     "tag": "2000+ տարի",
-    "alt": "Զարմացած շիկակարմիր կատվիկ՝ հին քարտեզի դիմաց",
+    "alt": "Զարմացած շիկակարմիր կատվիկ՝ հին մագաղաթյա ժամանակագրության դիմաց",
     "caption": "«Երբ նայում ես, թե քանի դար ենք հասցրել անցնել մեկ ուսումնական տարում»"
   },
   {
     "id": "ten-grade-cat",
-    "image": "assets/cats/ten-grade-cat.webp",
+    "image": "assets/cats/ten-grade-cat.svg",
     "tag": "Ամփոփում",
-    "alt": "Ուրախ ժպտացող կատվիկ՝ բարձրացրած թաթիկով",
+    "alt": "Ուրախ ժպտացող կատվիկ՝ բարձրացրած թաթիկով և 10 գնահատականի աստղով",
     "caption": "«Այդ հպարտ հայացքը՝ երբ տարվա բոլոր 9 աշխատանքները հավաքված են մեկ տեղում»"
   },
   {
     "id": "thank-you-flowers-cat",
-    "image": "assets/cats/thank-you-flowers-cat.webp",
+    "image": "assets/cats/thank-you-flowers-cat.svg",
     "tag": "Սրտանց",
     "alt": "Ծաղկեփնջով բարի կատվիկ",
     "caption": "«Երբ ուսումնական տարին ավարտվում է, բայց սիրելի դասերի հիշողությունը միշտ մնում է»"
@@ -67,5 +67,5 @@ window.TEACHER_LETTER = {
   ],
   "signatureName": "Ղամբարյան Գագիկ",
   "signatureMeta": "2-րդ կուրս · 54-2 խումբ",
-  "flowerCatImage": "assets/cats/thank-you-flowers-cat.webp"
+  "flowerCatImage": "assets/cats/thank-you-flowers-cat.svg"
 };
